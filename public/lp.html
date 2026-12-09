@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <meta name="description" content="暗号資産速報が厳選する国内暗号資産取引所おすすめランキング。Coincheck・GMOコイン・bitFlyerを銘柄数・手数料・使いやすさで比較し、口座開設の手順まで解説します。" />
-    <title>暗号資産 取引所ランキングLP（作り直し案）</title>
+    <title>暗号資産 取引所ランキング｜暗号資産速報</title>
     <style>
       button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
       body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -506,7 +506,7 @@
             </div>
           </div>
           <button type="button" class="btn btn-gold" style="width:100%" data-aff="coincheck">Coincheckで無料口座開設</button>
-          <p class="aff-note"><span class="slot">リンク差し替え</span>公開時はこのボタンにASP経由のアフィリエイトリンクを設定します（現状は案のため未設定）</p>
+          <p class="aff-note">公式サイトへ移動します</p>
         </article>
 
         <article class="rank-card" id="rank2">
@@ -543,7 +543,7 @@
             </div>
           </div>
           <button type="button" class="btn btn-navy" data-aff="gmo">GMOコインで無料口座開設</button>
-          <p class="aff-note"><span class="slot">リンク差し替え</span>公開時はこのボタンにASP経由のアフィリエイトリンクを設定します（現状は案のため未設定）</p>
+          <p class="aff-note">公式サイトへ移動します</p>
         </article>
 
         <article class="rank-card" id="rank3">
@@ -580,7 +580,7 @@
             </div>
           </div>
           <button type="button" class="btn btn-navy" data-aff="bitflyer">bitFlyerで無料口座開設</button>
-          <p class="aff-note"><span class="slot">リンク差し替え</span>公開時はこのボタンにASP経由のアフィリエイトリンクを設定します（現状は案のため未設定）</p>
+          <p class="aff-note">公式サイトへ移動します</p>
         </article>
       </section>
 
@@ -825,7 +825,7 @@
 <div class="op">運営：暗号資産速報（@ango.sokuho）</div>
 <p style="margin:0">暗号資産の最新ニュースを1分動画で毎日2回（朝8時・夕17時）配信中。TikTok／YouTube Shorts／Instagram／Threadsで発信しています。本ページは動画視聴者向けの取引所比較LPです。</p>
 <div class="fine">
-<p style="margin:0 0 6px">本ページはプロモーションを含みます。掲載リンクは公開時にアフィリエイトリンク（ASP経由）へ差し替える前提の作り直し案で、現時点ではリンク未設定です。</p>
+<p style="margin:0 0 6px">本ページはプロモーションを含みます。</p>
 <p style="margin:0">掲載情報の出典：<a href="https://www.for-it.co.jp/mediverse/cryptocurrency/domestic-recommend/" target="_blank" rel="noopener">Mediverse</a>／<a href="https://diamond.jp/crypto/exchange/crypto-exchange-compare-4/" target="_blank" rel="noopener">CRYPTO INSIGHT powered by ダイヤモンド・ザイ</a>（2026年11月時点のデータ、2026年12月9日確認）。最終更新：2026年12月9日</p>
 </div>
 </div>
@@ -847,6 +847,11 @@ coincheck: 'Coincheck',
 gmo: 'GMOコイン',
 bitflyer: 'bitFlyer'
 };
+var AFF_URLS = {
+coincheck: 'https://coincheck.com/ja/',
+gmo: 'https://coin.z.com/jp/',
+bitflyer: 'https://bitflyer.com/ja-jp/'
+};
 function showToast(html) {
 toast.innerHTML = html;
 toast.classList.add('show');
@@ -856,8 +861,8 @@ toastTimer = setTimeout(function () { toast.classList.remove('show');}, 4200);
 document.querySelectorAll('[data-aff]').forEach(function (btn) {
 btn.addEventListener('click', function () {
 var key = btn.getAttribute('data-aff');
-var name = AFF_NAMES[key] || '取引所';
-showToast('<b></b>' + name + ' のボタンです。公開時はここにASP経由のアフィリエイトリンクを設定します（現在は未設定のため遷移しません）。');
+var url = AFF_URLS[key];
+if (url) { window.open(url, '_blank', 'noopener'); }
 });
 });
 
